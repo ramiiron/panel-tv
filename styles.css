@@ -19,15 +19,26 @@ body {
 
 /* Liquid glass */
 .glass {
-  background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.09));
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 34px;
-  backdrop-filter: blur(28px) saturate(180%);
+  position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.02) 65%, rgba(255,255,255,0.12));
+  border: none;
+  border-radius: 64px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 50px rgba(0, 0, 0, 0.35);
+    inset 0 0 0 1px rgba(255,255,255,0.55),
+    inset 0 2px 3px rgba(255,255,255,0.9),
+    inset 0 -3px 6px rgba(255,255,255,0.45),
+    inset 3px 0 6px rgba(255,255,255,0.35),
+    inset -3px 0 6px rgba(255,255,255,0.35),
+    inset 0 0 60px rgba(255,255,255,0.10),
+    0 24px 50px rgba(0,0,0,0.30);
+  backdrop-filter: blur(10px) saturate(190%) brightness(1.06);
 }
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0) 26%);
+}
+.card { border-radius: 48px; }
+#weather { border-radius: 999px; }
 
 #panel {
   position: relative; z-index: 1;
@@ -125,3 +136,12 @@ body[data-escena="niebla"] #bg { background: linear-gradient(180deg, #8b98a5 0%,
 body[data-escena="despejado"] #montanas path, body[data-escena="nieve"] #montanas path { fill: rgba(30,55,90,0.28); }
 
 .nino .foto { width: 15vh; height: 15vh; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
+
+body { --texto: #f5f7fa; --suave: rgba(235,240,248,0.75); color: var(--texto); }
+body[data-escena="despejado"], body[data-escena="nublado"], body[data-escena="nieve"],
+body[data-escena="niebla"], body[data-escena="amanecer"] {
+  --texto: #14301f; --suave: rgba(20,48,31,0.7);
+}
+#date, #weather-desc, .mini-dia .d, .mini-dia .t span, .nino .detalle,
+.nino .anillo .lbl, .nino .sin-datos, .card-sub, .evento .cuando .m, .evento .hora,
+.sin-eventos { color: var(--suave); }
