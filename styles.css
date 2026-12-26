@@ -32,7 +32,7 @@ body {
 #panel {
   position: relative; z-index: 1;
   height: 100vh;
-  padding: 4.5vh 4.5vw 7.5vh;
+  padding: 4.5vh 4.5vw 9vh;
   display: flex; flex-direction: column; gap: 2.4vh;
 }
 
@@ -83,8 +83,8 @@ body {
 .nino .sin-datos { font-size: 1.4vw; color: rgba(235,240,248,0.72); line-height: 1.6; padding: 0 1vw; }
 
 /* Derecha */
-#derecha { display: flex; flex-direction: column; gap: 1.8vw; min-height: 0; }
-.card { padding: 2.6vh 1.8vw; }
+#derecha { display: flex; flex-direction: column; gap: 2vh; min-height: 0; }
+.card { padding: 2.2vh 1.8vw; }
 .card-label { font-size: 1.15vw; letter-spacing: 0.16em; font-weight: 700; color: rgba(235,240,248,0.75); }
 .accent-amber { color: #f0b95a; }
 .accent-teal { color: #7fd1c0; }
@@ -92,7 +92,7 @@ body {
 .card-big { font-size: 2.15vw; font-weight: 600; line-height: 1.3; margin-top: 1.2vh; letter-spacing: -0.01em; }
 .card-sub { font-size: 1.45vw; color: rgba(235,240,248,0.75); margin-top: 1vh; }
 
-#eventos-card { flex: 1; }
+#eventos-card { flex: 1; min-height: 0; overflow: hidden; }
 .evento { display: flex; gap: 1.2vw; padding: 1.3vh 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
 .evento:last-child { border-bottom: none; }
 .evento .cuando { min-width: 4.6vw; text-align: center; }
