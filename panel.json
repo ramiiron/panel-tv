@@ -1,1 +1,24 @@
-{"almuerzos":{"domingo":"Pastel de choclo","jueves":"Cazuela de vacuno","lunes":"Lentejas con arroz","martes":"Pollo al horno con papas","miercoles":"Tallarines con salsa de tomate","sabado":"Asado con ensaladas","viernes":"Pescado con ensalada"},"fotos":[],"nota":"Comprar pan para la once"}
+{
+  "almuerzos": {
+    "lunes": "Lentejas con arroz",
+    "martes": "Pollo al horno con papas",
+    "miercoles": "Tallarines con salsa de tomate",
+    "jueves": "Cazuela de vacuno",
+    "viernes": "Pescado con ensalada",
+    "sabado": "Asado con ensaladas",
+    "domingo": "Pastel de choclo"
+  },
+  "nota": "Comprar pan para la once",
+  "familia": [
+    { "nombre": "Ramiro", "detalle": "Papá", "color": "linear-gradient(135deg,#3a6ea8,#2c4f7c)" },
+    { "nombre": "Nicole", "detalle": "Mamá", "color": "linear-gradient(135deg,#c46a8a,#9c4a68)" },
+    { "nombre": "Isidora", "detalle": "7 años", "color": "linear-gradient(135deg,#e0a458,#c47f35)" },
+    { "nombre": "Gabriel", "detalle": "4 años", "color": "linear-gradient(135deg,#5aa88a,#3d7d64)" }
+  ],
+  "eventos": [
+    { "fecha": "2026-12-31", "titulo": "Año Nuevo", "hora": "En familia" },
+    { "fecha": "2027-01-04", "titulo": "Gabriel vuelve a clases", "hora": "" },
+    { "fecha": "2027-01-10", "titulo": "Capacitación Called to Serve", "hora": "16:00" }
+  ],
+  "fotos": []
+}

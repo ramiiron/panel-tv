@@ -1,38 +1,34 @@
 'use strict';
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '2.0';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const MONTH_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-const WEATHER_TEXT = {
-  0: ['☀', 'Despejado'],
-  1: ['🌤', 'Mayormente despejado'],
-  2: ['⛅', 'Parcialmente nublado'],
-  3: ['☁', 'Nublado'],
-  45: ['🌫', 'Niebla'],
-  48: ['🌫', 'Niebla'],
-  51: ['🌦', 'Llovizna leve'],
-  53: ['🌦', 'Llovizna'],
-  55: ['🌦', 'Llovizna intensa'],
-  56: ['🌦', 'Llovizna helada'],
-  57: ['🌦', 'Llovizna helada'],
-  61: ['🌧', 'Lluvia leve'],
-  63: ['🌧', 'Lluvia'],
-  65: ['🌧', 'Lluvia intensa'],
-  66: ['🌧', 'Lluvia helada'],
-  67: ['🌧', 'Lluvia helada'],
-  71: ['🌨', 'Nieve leve'],
-  73: ['🌨', 'Nieve'],
-  75: ['🌨', 'Nieve intensa'],
-  77: ['🌨', 'Nieve granulada'],
-  80: ['🌦', 'Chubascos leves'],
-  81: ['🌦', 'Chubascos'],
-  82: ['🌦', 'Chubascos intensos'],
-  85: ['🌨', 'Chubascos de nieve'],
-  86: ['🌨', 'Chubascos de nieve'],
-  95: ['⛈', 'Tormenta'],
-  96: ['⛈', 'Tormenta con granizo'],
-  99: ['⛈', 'Tormenta con granizo']
+const ICONS = {
+  sol: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0d95a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#f0d95a" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>',
+  nubeSol: '<svg viewBox="0 0 24 24" fill="none" stroke="#dfe7ef" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="#f0d95a" stroke="none"/><path d="M8 2.2v1.6M2.2 8h1.6M4 4l1.1 1.1M12 4L10.9 5.1"/><path d="M10 20.5h7.2a3.6 3.6 0 0 0 .6-7.1 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 10 20.5z" fill="rgba(223,231,239,0.25)"/></svg>',
+  nube: '<svg viewBox="0 0 24 24" fill="none" stroke="#dfe7ef" stroke-width="1.8" stroke-linecap="round"><path d="M7 19.5h10.2a4.2 4.2 0 0 0 .7-8.3 5.8 5.8 0 0 0-11.2 1.4A4 4 0 0 0 7 19.5z" fill="rgba(223,231,239,0.25)"/></svg>',
+  lluvia: '<svg viewBox="0 0 24 24" fill="none" stroke="#7fc4e8" stroke-width="1.8" stroke-linecap="round"><path d="M7 15.5h10.2a4.2 4.2 0 0 0 .7-8.3 5.8 5.8 0 0 0-11.2 1.4A4 4 0 0 0 7 15.5z" stroke="#dfe7ef" fill="rgba(223,231,239,0.25)"/><path d="M8.5 18.5l-.8 2M12.5 18.5l-.8 2M16.5 18.5l-.8 2"/></svg>',
+  nieve: '<svg viewBox="0 0 24 24" fill="none" stroke="#eaf4fb" stroke-width="1.8" stroke-linecap="round"><path d="M7 15.5h10.2a4.2 4.2 0 0 0 .7-8.3 5.8 5.8 0 0 0-11.2 1.4A4 4 0 0 0 7 15.5z" stroke="#dfe7ef" fill="rgba(223,231,239,0.25)"/><path d="M8.5 18.6h.01M12.5 19.6h.01M16.5 18.6h.01" stroke-width="2.6"/></svg>',
+  tormenta: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0d95a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5h10.2a4.2 4.2 0 0 0 .7-8.3 5.8 5.8 0 0 0-11.2 1.4A4 4 0 0 0 7 14.5z" stroke="#dfe7ef" fill="rgba(223,231,239,0.25)"/><path d="M12.6 15.5L10.4 19h2.2l-1.2 3 3.4-4.2h-2.3l1.4-2.3z" fill="#f0d95a" stroke="none"/></svg>',
+  niebla: '<svg viewBox="0 0 24 24" fill="none" stroke="#cfd8e3" stroke-width="1.8" stroke-linecap="round"><path d="M5 10h14M7 14h10M5 18h14"/></svg>'
+};
+
+const WEATHER = {
+  0: ['sol', 'Despejado'], 1: ['nubeSol', 'Mayormente despejado'],
+  2: ['nubeSol', 'Parcialmente nublado'], 3: ['nube', 'Nublado'],
+  45: ['niebla', 'Niebla'], 48: ['niebla', 'Niebla'],
+  51: ['lluvia', 'Llovizna leve'], 53: ['lluvia', 'Llovizna'], 55: ['lluvia', 'Llovizna intensa'],
+  56: ['lluvia', 'Llovizna helada'], 57: ['lluvia', 'Llovizna helada'],
+  61: ['lluvia', 'Lluvia leve'], 63: ['lluvia', 'Lluvia'], 65: ['lluvia', 'Lluvia intensa'],
+  66: ['lluvia', 'Lluvia helada'], 67: ['lluvia', 'Lluvia helada'],
+  71: ['nieve', 'Nieve leve'], 73: ['nieve', 'Nieve'], 75: ['nieve', 'Nieve intensa'],
+  77: ['nieve', 'Nieve granulada'],
+  80: ['lluvia', 'Chubascos leves'], 81: ['lluvia', 'Chubascos'], 82: ['lluvia', 'Chubascos intensos'],
+  85: ['nieve', 'Chubascos de nieve'], 86: ['nieve', 'Chubascos de nieve'],
+  95: ['tormenta', 'Tormenta'], 96: ['tormenta', 'Tormenta con granizo'], 99: ['tormenta', 'Tormenta con granizo']
 };
 
 function greetingForHour(h) {
@@ -41,15 +37,8 @@ function greetingForHour(h) {
   return 'Buenas noches, familia';
 }
 
-function phaseForHour(h) {
-  if (h >= 5 && h < 11) return 'morning';
-  if (h >= 11 && h < 17) return 'day';
-  if (h >= 17 && h < 20) return 'sunset';
-  return 'night';
-}
-
-function weatherText(code) {
-  return WEATHER_TEXT[code] || ['·', 'Sin datos'];
+function weatherInfo(code) {
+  return WEATHER[code] || ['nube', 'Sin datos'];
 }
 
 function menuForDate(panel, date) {
@@ -64,20 +53,20 @@ function menuForDate(panel, date) {
 }
 
 let panelData = null;
-let photoIdx = 0;
-let photoTimer = null;
 
 function tickClock() {
   const now = new Date();
   const hh = now.getHours();
   const mm = String(now.getMinutes()).padStart(2, '0');
-  const el = document.getElementById('clock');
-  if (el) el.textContent = hh + ':' + mm;
-  const g = document.getElementById('greeting');
-  if (g) g.textContent = greetingForHour(hh);
+  const clock = document.getElementById('clock');
+  if (clock) clock.textContent = hh + ':' + mm;
+  const greet = document.getElementById('chip-greeting');
+  if (greet) greet.textContent = greetingForHour(hh);
+  const fecha = now.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
   const d = document.getElementById('date');
-  if (d) d.textContent = now.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  document.body.className = phaseForHour(hh);
+  if (d) d.textContent = fecha;
+  const chip = document.getElementById('chip-date');
+  if (chip) chip.textContent = fecha;
   if (panelData) renderMenu();
 }
 
@@ -89,25 +78,39 @@ function renderMenu() {
   if (tm) tm.textContent = 'Mañana: ' + m.tomorrow;
 }
 
-function renderNote() {
-  const n = document.getElementById('note-text');
-  if (n) n.textContent = (panelData && panelData.nota) || 'Sin nota para hoy';
+function renderFamilia() {
+  const cont = document.getElementById('familia');
+  if (!cont) return;
+  const familia = (panelData && panelData.familia) || [];
+  cont.innerHTML = familia.map(p =>
+    '<div class="card persona">' +
+      '<div class="avatar" style="background:' + p.color + '">' + p.nombre.charAt(0) + '</div>' +
+      '<div class="nombre">' + p.nombre + '</div>' +
+      '<div class="detalle">' + (p.detalle || '') + '</div>' +
+    '</div>'
+  ).join('');
 }
 
-function startPhotos() {
-  const fotos = (panelData && panelData.fotos) || [];
-  const layer = document.getElementById('photo');
-  if (!layer || !fotos.length) return;
-  const card = document.getElementById('photo-card');
-  if (card) card.style.display = 'none';
-  const show = () => {
-    layer.style.backgroundImage = 'url("' + fotos[photoIdx % fotos.length] + '")';
-    layer.classList.add('visible');
-    photoIdx++;
-  };
-  show();
-  if (photoTimer) clearInterval(photoTimer);
-  if (fotos.length > 1) photoTimer = setInterval(show, 30000);
+function renderEventos() {
+  const cont = document.getElementById('eventos');
+  if (!cont) return;
+  const eventos = ((panelData && panelData.eventos) || [])
+    .filter(e => new Date(e.fecha + 'T23:59:59') >= new Date())
+    .sort((a, b) => a.fecha.localeCompare(b.fecha))
+    .slice(0, 3);
+  if (!eventos.length) {
+    cont.innerHTML = '<div class="sin-eventos">Sin eventos próximos</div>';
+    return;
+  }
+  cont.innerHTML = eventos.map(e => {
+    const f = new Date(e.fecha + 'T12:00:00');
+    return '<div class="evento">' +
+      '<div class="cuando"><div class="d">' + f.getDate() + '</div>' +
+      '<div class="m">' + DAY_SHORT[f.getDay()] + ' ' + MONTH_SHORT[f.getMonth()] + '</div></div>' +
+      '<div><div class="que">' + e.titulo + '</div>' +
+      (e.hora ? '<div class="hora">' + e.hora + '</div>' : '') + '</div>' +
+    '</div>';
+  }).join('');
 }
 
 async function loadPanel() {
@@ -116,35 +119,59 @@ async function loadPanel() {
     if (!res.ok) throw new Error('panel ' + res.status);
     panelData = await res.json();
     renderMenu();
-    renderNote();
-    startPhotos();
+    renderFamilia();
+    renderEventos();
+    const n = document.getElementById('note-text');
+    if (n) n.textContent = panelData.nota || 'Sin nota para hoy';
   } catch (e) {
     const t = document.getElementById('menu-today');
     if (t && !panelData) t.textContent = 'Sin conexión al menú';
   }
 }
 
+function renderForecast(daily) {
+  const cont = document.getElementById('forecast');
+  if (!cont || !daily) return;
+  const mins = daily.temperature_2m_min;
+  const maxs = daily.temperature_2m_max;
+  const lo = Math.min.apply(null, mins);
+  const hi = Math.max.apply(null, maxs);
+  const rango = Math.max(hi - lo, 1);
+  cont.innerHTML = daily.time.map((fecha, i) => {
+    const f = new Date(fecha + 'T12:00:00');
+    const left = ((mins[i] - lo) / rango) * 100;
+    const width = Math.max(((maxs[i] - mins[i]) / rango) * 100, 6);
+    const info = weatherInfo(daily.weather_code[i]);
+    return '<div class="fila-dia">' +
+      '<span class="dia">' + (i === 0 ? 'Hoy' : DAY_SHORT[f.getDay()]) + '</span>' +
+      '<span class="icono">' + ICONS[info[0]] + '</span>' +
+      '<span class="min">' + Math.round(mins[i]) + '°</span>' +
+      '<span class="barra"><span class="relleno" style="left:' + left + '%;width:' + width + '%"></span></span>' +
+      '<span class="max">' + Math.round(maxs[i]) + '°</span>' +
+    '</div>';
+  }).join('');
+}
+
 async function loadWeather() {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min' +
-      '&temperature_unit=fahrenheit&timezone=America%2FDenver';
+      '&current=temperature_2m,weather_code' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+      '&temperature_unit=celsius&timezone=America%2FDenver&forecast_days=5';
     const res = await fetch(url);
     if (!res.ok) throw new Error('weather ' + res.status);
     const data = await res.json();
-    const code = data.current.weather_code;
-    const pair = weatherText(code);
+    const info = weatherInfo(data.current.weather_code);
+    const temp = Math.round(data.current.temperature_2m);
     const icon = document.getElementById('weather-icon');
-    if (icon) icon.textContent = pair[0];
-    const temp = document.getElementById('weather-temp');
-    if (temp) temp.textContent = Math.round(data.current.temperature_2m) + '°F';
+    if (icon) icon.innerHTML = ICONS[info[0]];
+    const t = document.getElementById('weather-temp');
+    if (t) t.textContent = temp + '°C';
     const desc = document.getElementById('weather-desc');
-    if (desc) desc.textContent = pair[1];
-    const range = document.getElementById('weather-range');
-    if (range && data.daily) {
-      range.textContent = 'Hoy: máx ' + Math.round(data.daily.temperature_2m_max[0]) +
-        '° · mín ' + Math.round(data.daily.temperature_2m_min[0]) + '°';
-    }
+    if (desc) desc.textContent = info[1] + ' · South Jordan';
+    const chip = document.getElementById('chip-weather');
+    if (chip) chip.textContent = 'South Jordan · ' + temp + '°C · ' + info[1];
+    renderForecast(data.daily);
   } catch (e) {
     const desc = document.getElementById('weather-desc');
     if (desc) desc.textContent = 'Clima no disponible';
@@ -191,5 +218,5 @@ if (typeof document !== 'undefined' && document.addEventListener) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { APP_VERSION, DAY_KEYS, greetingForHour, phaseForHour, weatherText, menuForDate };
+  module.exports = { APP_VERSION, DAY_KEYS, greetingForHour, weatherInfo, menuForDate };
 }
