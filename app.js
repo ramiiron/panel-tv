@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '2.1';
+const APP_VERSION = '3.0';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -79,21 +79,34 @@ function renderMenu() {
   if (tm) tm.textContent = 'Mañana: ' + ((snapshot && snapshot.menuManana) || m.tomorrow);
 }
 
-function renderFamilia() {
-  const cont = document.getElementById('familia');
+function anilloSVG(pct, color) {
+  const r = 52, c = 2 * Math.PI * r;
+  const lleno = c * Math.min(pct, 100) / 100;
+  return '<svg viewBox="0 0 120 120">' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="10"/>' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + lleno + ' ' + c + '"/>' +
+  '</svg>';
+}
+
+function renderNinos() {
+  const cont = document.getElementById('ninos');
   if (!cont) return;
-  const familia = (panelData && panelData.familia) || [];
+  const familia = ((panelData && panelData.familia) || [])
+    .filter(p => ['isidora', 'gabriel'].includes(p.nombre.toLowerCase()));
   cont.innerHTML = familia.map(p => {
     const clave = p.nombre.toLowerCase();
     const prog = snapshot && snapshot.ninos && snapshot.ninos[clave];
-    return '<div class="card persona">' +
+    const color = clave === 'isidora' ? '#f0b95a' : '#5fd3ae';
+    return '<div class="glass nino">' +
       '<div class="avatar" style="background:' + p.color + '">' + p.nombre.charAt(0) + '</div>' +
       '<div class="nombre">' + p.nombre + '</div>' +
       '<div class="detalle">' + (p.detalle || '') + '</div>' +
       (prog
-        ? '<div class="barra"><div class="relleno" style="width:' + prog.pct + '%"></div></div>' +
-          '<div class="progreso">' + prog.hechas + '/' + prog.total + ' tareas · ★ ' + prog.estrellasTotal + '</div>'
-        : '') +
+        ? '<div class="anillo">' + anilloSVG(prog.pct, color) +
+            '<div class="centro"><div class="pct">' + prog.pct + '%</div>' +
+            '<div class="lbl">' + prog.hechas + ' de ' + prog.total + ' tareas</div></div></div>' +
+          '<div class="estrellas">★ ' + prog.estrellasTotal + ' estrellas en total</div>'
+        : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';
   }).join('');
 }
@@ -101,9 +114,17 @@ function renderFamilia() {
 function renderEventos() {
   const cont = document.getElementById('eventos');
   if (!cont) return;
-  const eventos = ((snapshot && snapshot.eventos && snapshot.eventos.length ? snapshot.eventos : (panelData && panelData.eventos)) || [])
-    .filter(e => new Date(e.fecha + 'T23:59:59') >= new Date())
-    .sort((a, b) => a.fecha.localeCompare(b.fecha))
+  const deCalendario = (panelData && panelData.eventos) || [];
+  const manuales = (snapshot && snapshot.eventos) || [];
+  const vistos = new Set();
+  const eventos = deCalendario.concat(manuales)
+    .filter(e => {
+      const k = e.fecha + '|' + e.titulo;
+      if (vistos.has(k)) return false;
+      vistos.add(k);
+      return new Date(e.fecha + 'T23:59:59') >= new Date();
+    })
+    .sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')))
     .slice(0, 3);
   if (!eventos.length) {
     cont.innerHTML = '<div class="sin-eventos">Sin eventos próximos</div>';
@@ -126,7 +147,7 @@ async function loadPanel() {
     if (!res.ok) throw new Error('panel ' + res.status);
     panelData = await res.json();
     renderMenu();
-    renderFamilia();
+    renderNinos();
     renderEventos();
     const n = document.getElementById('note-text');
     if (n) n.textContent = panelData.nota || 'Sin nota para hoy';
@@ -139,22 +160,13 @@ async function loadPanel() {
 function renderForecast(daily) {
   const cont = document.getElementById('forecast');
   if (!cont || !daily) return;
-  const mins = daily.temperature_2m_min;
-  const maxs = daily.temperature_2m_max;
-  const lo = Math.min.apply(null, mins);
-  const hi = Math.max.apply(null, maxs);
-  const rango = Math.max(hi - lo, 1);
-  cont.innerHTML = daily.time.map((fecha, i) => {
+  cont.innerHTML = daily.time.slice(1, 4).map((fecha, i) => {
     const f = new Date(fecha + 'T12:00:00');
-    const left = ((mins[i] - lo) / rango) * 100;
-    const width = Math.max(((maxs[i] - mins[i]) / rango) * 100, 6);
-    const info = weatherInfo(daily.weather_code[i]);
-    return '<div class="fila-dia">' +
-      '<span class="dia">' + (i === 0 ? 'Hoy' : DAY_SHORT[f.getDay()]) + '</span>' +
-      '<span class="icono">' + ICONS[info[0]] + '</span>' +
-      '<span class="min">' + Math.round(mins[i]) + '°</span>' +
-      '<span class="barra"><span class="relleno" style="left:' + left + '%;width:' + width + '%"></span></span>' +
-      '<span class="max">' + Math.round(maxs[i]) + '°</span>' +
+    const info = weatherInfo(daily.weather_code[i + 1]);
+    return '<div class="mini-dia">' +
+      '<div class="d">' + DAY_SHORT[f.getDay()] + '</div>' +
+      ICONS[info[0]] +
+      '<div class="t">' + Math.round(daily.temperature_2m_max[i + 1]) + '° <span>' + Math.round(daily.temperature_2m_min[i + 1]) + '°</span></div>' +
     '</div>';
   }).join('');
 }
@@ -175,9 +187,7 @@ async function loadWeather() {
     const t = document.getElementById('weather-temp');
     if (t) t.textContent = temp + '°C';
     const desc = document.getElementById('weather-desc');
-    if (desc) desc.textContent = info[1] + ' · South Jordan';
-    const chip = document.getElementById('chip-weather');
-    if (chip) chip.textContent = 'South Jordan · ' + temp + '°C · ' + info[1];
+    if (desc) desc.textContent = info[1];
     renderForecast(data.daily);
   } catch (e) {
     const desc = document.getElementById('weather-desc');
@@ -211,7 +221,7 @@ async function loadSnapshot() {
     if (!doc.fields) return;
     snapshot = fsVal({ mapValue: { fields: doc.fields } });
     renderMenu();
-    renderFamilia();
+    renderNinos();
     renderEventos();
     if (snapshot.nota) {
       const n = document.getElementById('note-text');

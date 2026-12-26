@@ -10,15 +10,58 @@
   },
   "nota": "Comprar pan para la once",
   "familia": [
-    { "nombre": "Ramiro", "detalle": "Papá", "color": "linear-gradient(135deg,#3a6ea8,#2c4f7c)" },
-    { "nombre": "Nicole", "detalle": "Mamá", "color": "linear-gradient(135deg,#c46a8a,#9c4a68)" },
-    { "nombre": "Isidora", "detalle": "7 años", "color": "linear-gradient(135deg,#e0a458,#c47f35)" },
-    { "nombre": "Gabriel", "detalle": "4 años", "color": "linear-gradient(135deg,#5aa88a,#3d7d64)" }
+    {
+      "nombre": "Ramiro",
+      "detalle": "Papá",
+      "color": "linear-gradient(135deg,#3a6ea8,#2c4f7c)"
+    },
+    {
+      "nombre": "Nicole",
+      "detalle": "Mamá",
+      "color": "linear-gradient(135deg,#c46a8a,#9c4a68)"
+    },
+    {
+      "nombre": "Isidora",
+      "detalle": "7 años",
+      "color": "linear-gradient(135deg,#e0a458,#c47f35)"
+    },
+    {
+      "nombre": "Gabriel",
+      "detalle": "4 años",
+      "color": "linear-gradient(135deg,#5aa88a,#3d7d64)"
+    }
   ],
   "eventos": [
-    { "fecha": "2026-12-31", "titulo": "Año Nuevo", "hora": "En familia" },
-    { "fecha": "2027-01-04", "titulo": "Gabriel vuelve a clases", "hora": "" },
-    { "fecha": "2027-01-10", "titulo": "Capacitación Called to Serve", "hora": "16:00" }
+    {
+      "fecha": "2026-12-30",
+      "titulo": "Carlos Miguel García Berrondo - Cumpleaños",
+      "hora": ""
+    },
+    {
+      "fecha": "2026-12-31",
+      "titulo": "Fiesta de Fin de Año",
+      "hora": ""
+    },
+    {
+      "fecha": "2027-01-01",
+      "titulo": "Año Nuevo",
+      "hora": ""
+    },
+    {
+      "fecha": "2027-01-03",
+      "titulo": "Shared Lopez Serrano - Cumpleaños",
+      "hora": ""
+    },
+    {
+      "fecha": "2027-01-05",
+      "titulo": "Raul Vargas Lorca - Cumpleaños",
+      "hora": ""
+    },
+    {
+      "fecha": "2027-01-06",
+      "titulo": "Matthew Braun Bowden - Cumpleaños",
+      "hora": ""
+    }
   ],
   "fotos": []
 }
