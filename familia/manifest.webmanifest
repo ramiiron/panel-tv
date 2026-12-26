@@ -1,0 +1,9 @@
+{
+  "name": "Familia · Tareas y Panel",
+  "short_name": "Familia",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fdf8f2",
+  "theme_color": "#fdf8f2",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

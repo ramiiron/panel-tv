@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -53,6 +53,7 @@ function menuForDate(panel, date) {
 }
 
 let panelData = null;
+let snapshot = null; // estado en vivo desde la app Familia
 
 function tickClock() {
   const now = new Date();
@@ -73,28 +74,34 @@ function tickClock() {
 function renderMenu() {
   const m = menuForDate(panelData, new Date());
   const t = document.getElementById('menu-today');
-  if (t) t.textContent = m.today;
+  if (t) t.textContent = (snapshot && snapshot.menuHoy) || m.today;
   const tm = document.getElementById('menu-tomorrow');
-  if (tm) tm.textContent = 'Mañana: ' + m.tomorrow;
+  if (tm) tm.textContent = 'Mañana: ' + ((snapshot && snapshot.menuManana) || m.tomorrow);
 }
 
 function renderFamilia() {
   const cont = document.getElementById('familia');
   if (!cont) return;
   const familia = (panelData && panelData.familia) || [];
-  cont.innerHTML = familia.map(p =>
-    '<div class="card persona">' +
+  cont.innerHTML = familia.map(p => {
+    const clave = p.nombre.toLowerCase();
+    const prog = snapshot && snapshot.ninos && snapshot.ninos[clave];
+    return '<div class="card persona">' +
       '<div class="avatar" style="background:' + p.color + '">' + p.nombre.charAt(0) + '</div>' +
       '<div class="nombre">' + p.nombre + '</div>' +
       '<div class="detalle">' + (p.detalle || '') + '</div>' +
-    '</div>'
-  ).join('');
+      (prog
+        ? '<div class="barra"><div class="relleno" style="width:' + prog.pct + '%"></div></div>' +
+          '<div class="progreso">' + prog.hechas + '/' + prog.total + ' tareas · ★ ' + prog.estrellasTotal + '</div>'
+        : '') +
+    '</div>';
+  }).join('');
 }
 
 function renderEventos() {
   const cont = document.getElementById('eventos');
   if (!cont) return;
-  const eventos = ((panelData && panelData.eventos) || [])
+  const eventos = ((snapshot && snapshot.eventos && snapshot.eventos.length ? snapshot.eventos : (panelData && panelData.eventos)) || [])
     .filter(e => new Date(e.fecha + 'T23:59:59') >= new Date())
     .sort((a, b) => a.fecha.localeCompare(b.fecha))
     .slice(0, 3);
@@ -178,6 +185,41 @@ async function loadWeather() {
   }
 }
 
+// Estado en vivo desde la app Familia (snapshot público de solo lectura)
+function fsVal(v) {
+  if (!v) return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return v.doubleValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsVal);
+  if ('mapValue' in v) {
+    const out = {};
+    const fields = v.mapValue.fields || {};
+    Object.keys(fields).forEach(k => { out[k] = fsVal(fields[k]); });
+    return out;
+  }
+  return null;
+}
+
+async function loadSnapshot() {
+  try {
+    const url = 'https://firestore.googleapis.com/v1/projects/finanzas-bugueno/databases/(default)/documents/panel_publico/estado';
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const doc = await res.json();
+    if (!doc.fields) return;
+    snapshot = fsVal({ mapValue: { fields: doc.fields } });
+    renderMenu();
+    renderFamilia();
+    renderEventos();
+    if (snapshot.nota) {
+      const n = document.getElementById('note-text');
+      if (n) n.textContent = snapshot.nota;
+    }
+  } catch (e) { /* se mantiene el último estado */ }
+}
+
 async function checkVersion() {
   try {
     const res = await fetch('version.json?t=' + Date.now());
@@ -200,6 +242,8 @@ function init() {
   setInterval(tickClock, 1000);
   loadPanel();
   loadWeather();
+  loadSnapshot();
+  setInterval(loadSnapshot, 60 * 1000);
   setInterval(loadPanel, 15 * 60 * 1000);
   setInterval(loadWeather, 30 * 60 * 1000);
   setInterval(checkVersion, 30 * 60 * 1000);

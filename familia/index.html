@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Familia · Tareas y Panel</title>
+<meta name="theme-color" content="#fdf8f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <div class="login-logo">★</div>
+    <h1>Familia</h1>
+    <p>Tareas de Isidora y Gabriel, sincronizadas con el panel de la tele.</p>
+    <label>Correo<input id="login-email" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+    <label>Contraseña<input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+    <button id="login-btn" class="btn-main">Ingresar</button>
+    <div id="login-msg"></div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div>
+      <div id="saludo">Hola</div>
+      <div id="fecha"></div>
+    </div>
+    <div id="sync-dot" title="Sincronización"></div>
+  </header>
+
+  <main>
+    <section id="view-hoy" class="view">
+      <div id="ninos"></div>
+      <div id="mascota-card" class="card"></div>
+      <div id="tareas-hoy"></div>
+    </section>
+
+    <section id="view-tareas" class="view">
+      <div class="card">
+        <h2>Nueva tarea</h2>
+        <label>Título<input id="nt-titulo" type="text" placeholder="Ej: Hacer mi cama"></label>
+        <div class="fila2">
+          <label>Para
+            <select id="nt-nino">
+              <option value="isidora">Isidora</option>
+              <option value="gabriel">Gabriel</option>
+              <option value="ambos">Ambos</option>
+            </select>
+          </label>
+          <label>Momento
+            <select id="nt-momento">
+              <option value="manana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+            </select>
+          </label>
+          <label>Estrellas
+            <select id="nt-estrellas">
+              <option value="1">★ 1</option>
+              <option value="2">★ 2</option>
+              <option value="3">★ 3</option>
+            </select>
+          </label>
+        </div>
+        <button id="nt-btn" class="btn-main">Agregar tarea</button>
+      </div>
+      <div id="lista-tareas"></div>
+    </section>
+
+    <section id="view-panel" class="view">
+      <div class="card">
+        <h2>Nota del día en la tele</h2>
+        <label>Nota<input id="nota-input" type="text" placeholder="Ej: Comprar pan para la once"></label>
+        <button id="nota-btn" class="btn-main">Guardar nota</button>
+      </div>
+      <div class="card">
+        <h2>Próximos eventos</h2>
+        <div id="lista-eventos"></div>
+        <label>Evento<input id="ev-titulo" type="text" placeholder="Ej: Cumpleaños de la abuela"></label>
+        <div class="fila2">
+          <label>Fecha<input id="ev-fecha" type="date"></label>
+          <label>Hora o detalle<input id="ev-hora" type="text" placeholder="16:00"></label>
+        </div>
+        <button id="ev-btn" class="btn-main">Agregar evento</button>
+      </div>
+      <div class="card">
+        <h2>Recompensas</h2>
+        <div id="lista-recompensas"></div>
+        <label>Recompensa<input id="rc-titulo" type="text" placeholder="Ej: Elegir la película del viernes"></label>
+        <div class="fila2">
+          <label>Para
+            <select id="rc-nino">
+              <option value="isidora">Isidora</option>
+              <option value="gabriel">Gabriel</option>
+            </select>
+          </label>
+          <label>Estrellas necesarias<input id="rc-meta" type="number" min="1" value="30"></label>
+        </div>
+        <button id="rc-btn" class="btn-main">Agregar recompensa</button>
+      </div>
+    </section>
+
+    <section id="view-ajustes" class="view">
+      <div class="card">
+        <h2>Cuenta</h2>
+        <p id="cuenta-email" class="sub"></p>
+        <button id="logout-btn" class="btn-ghost">Cerrar sesión</button>
+      </div>
+      <div class="card">
+        <h2>Cómo funciona</h2>
+        <p class="sub">Isidora y Gabriel marcan sus tareas en la pestaña Hoy. Todo se sincroniza al instante con el panel de la tele: progreso, estrellas, nota, eventos y el almuerzo del Menú de la Semana.</p>
+        <p class="sub" id="version-txt"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabs">
+    <button data-view="hoy" class="active">Hoy</button>
+    <button data-view="tareas">Tareas</button>
+    <button data-view="panel">Panel TV</button>
+    <button data-view="ajustes">Ajustes</button>
+  </nav>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
