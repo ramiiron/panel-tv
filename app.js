@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.3';
+const APP_VERSION = '4.4';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -331,7 +331,7 @@ function init() {
   setInterval(loadPanel, 15 * 60 * 1000);
   setInterval(loadWeather, 15 * 60 * 1000);
   setInterval(() => { if (ultimoClima) aplicarEscena(ultimoClima.code, 0, ultimoClima.sunrise, ultimoClima.sunset); }, 60 * 1000);
-  setInterval(checkVersion, 30 * 60 * 1000);
+  setInterval(checkVersion, 5 * 60 * 1000);
   requestWakeLock();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') requestWakeLock();
