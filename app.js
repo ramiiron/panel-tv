@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.2';
+const APP_VERSION = '4.3';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -190,6 +190,7 @@ function escenaDe(code, isDay, sunrise, sunset) {
 }
 
 let particulas = null;
+let ultimoClima = null;
 function dibujarParticulas(tipo) {
   const cv = document.getElementById('particulas');
   if (!cv) return;
@@ -228,6 +229,15 @@ function dibujarParticulas(tipo) {
 }
 
 function aplicarEscena(code, isDay, sunrise, sunset) {
+  ultimoClima = { code, sunrise, sunset };
+  const ahora = new Date();
+  const hora = ahora.getHours() + ahora.getMinutes() / 60;
+  if (sunrise && sunset) {
+    const sr = new Date(sunrise), ss = new Date(sunset);
+    isDay = ahora >= sr && ahora <= ss ? 1 : 0;
+  } else {
+    isDay = hora >= 7 && hora < 19 ? 1 : 0;
+  }
   const escena = escenaDe(code, isDay, sunrise, sunset);
   document.body.dataset.escena = escena;
   const tipo = { noche: 'estrellas', nieve: 'nieve', lluvia: 'lluvia', tormenta: 'lluvia' }[escena] || null;
@@ -319,7 +329,8 @@ function init() {
   loadSnapshot();
   setInterval(loadSnapshot, 60 * 1000);
   setInterval(loadPanel, 15 * 60 * 1000);
-  setInterval(loadWeather, 30 * 60 * 1000);
+  setInterval(loadWeather, 15 * 60 * 1000);
+  setInterval(() => { if (ultimoClima) aplicarEscena(ultimoClima.code, 0, ultimoClima.sunrise, ultimoClima.sunset); }, 60 * 1000);
   setInterval(checkVersion, 30 * 60 * 1000);
   requestWakeLock();
   document.addEventListener('visibilitychange', () => {
