@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '3.1';
+const APP_VERSION = '4.0';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -97,8 +97,10 @@ function renderNinos() {
     const clave = p.nombre.toLowerCase();
     const prog = snapshot && snapshot.ninos && snapshot.ninos[clave];
     const color = clave === 'isidora' ? '#f0b95a' : '#5fd3ae';
+    const foto = panelData && panelData.fotos && panelData.fotos[clave];
     return '<div class="glass nino">' +
-      '<div class="avatar" style="background:' + p.color + '">' + p.nombre.charAt(0) + '</div>' +
+      (foto ? '<img class="foto" src="' + foto + '" alt="' + p.nombre + '">'
+            : '<div class="avatar" style="background:' + p.color + '">' + p.nombre.charAt(0) + '</div>') +
       '<div class="nombre">' + p.nombre + '</div>' +
       '<div class="detalle">' + (p.detalle || '') + '</div>' +
       (prog
@@ -171,6 +173,67 @@ function renderForecast(daily) {
   }).join('');
 }
 
+
+// Fondo dinamico segun el clima y la hora
+function escenaDe(code, isDay, sunrise, sunset) {
+  const ahora = Date.now();
+  const amanecer = sunrise ? new Date(sunrise).getTime() : 0;
+  const atardecer = sunset ? new Date(sunset).getTime() : 0;
+  if (amanecer && Math.abs(ahora - amanecer) < 45 * 60 * 1000) return 'amanecer';
+  if (atardecer && Math.abs(ahora - atardecer) < 45 * 60 * 1000) return 'atardecer';
+  if ([95, 96, 99].includes(code)) return 'tormenta';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'nieve';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return 'lluvia';
+  if ([45, 48].includes(code)) return 'niebla';
+  if ([2, 3].includes(code)) return isDay ? 'nublado' : 'nublado-noche';
+  return isDay ? 'despejado' : 'noche';
+}
+
+let particulas = null;
+function dibujarParticulas(tipo) {
+  const cv = document.getElementById('particulas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  if (particulas) cancelAnimationFrame(particulas);
+  if (!tipo) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+  const n = tipo === 'estrellas' ? 130 : tipo === 'nieve' ? 110 : 130;
+  const ps = Array.from({ length: n }, () => ({
+    x: Math.random() * cv.width, y: Math.random() * cv.height,
+    r: tipo === 'lluvia' ? 0 : 0.8 + Math.random() * 2.2,
+    v: tipo === 'estrellas' ? 0 : tipo === 'nieve' ? 0.4 + Math.random() * 0.9 : 9 + Math.random() * 7,
+    d: (Math.random() - 0.5) * 0.6, f: Math.random() * Math.PI * 2
+  }));
+  const paso = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.strokeStyle = 'rgba(200,220,245,0.5)';
+    ctx.lineWidth = 1.4;
+    for (const p of ps) {
+      if (tipo === 'lluvia') {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 3, p.y + 16); ctx.stroke();
+      } else {
+        ctx.globalAlpha = tipo === 'estrellas' ? 0.45 + 0.55 * Math.abs(Math.sin(p.f)) : 0.9;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      p.y += p.v; p.x += p.d; p.f += 0.02;
+      if (p.y > cv.height + 20) { p.y = -20; p.x = Math.random() * cv.width; }
+      if (p.x > cv.width + 20) p.x = -20;
+      if (p.x < -20) p.x = cv.width + 20;
+    }
+    ctx.globalAlpha = 1;
+    particulas = requestAnimationFrame(paso);
+  };
+  paso();
+}
+
+function aplicarEscena(code, isDay, sunrise, sunset) {
+  const escena = escenaDe(code, isDay, sunrise, sunset);
+  document.body.dataset.escena = escena;
+  const tipo = { noche: 'estrellas', nieve: 'nieve', lluvia: 'lluvia', tormenta: 'lluvia' }[escena] || null;
+  dibujarParticulas(tipo);
+}
+
 async function loadWeather() {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
@@ -189,6 +252,7 @@ async function loadWeather() {
     const desc = document.getElementById('weather-desc');
     if (desc) desc.textContent = info[1];
     renderForecast(data.daily);
+    aplicarEscena(data.current.weather_code, data.current.is_day, data.daily.sunrise && data.daily.sunrise[0], data.daily.sunset && data.daily.sunset[0]);
   } catch (e) {
     const desc = document.getElementById('weather-desc');
     if (desc) desc.textContent = 'Clima no disponible';

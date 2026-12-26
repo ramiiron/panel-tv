@@ -32,7 +32,7 @@ body {
 #panel {
   position: relative; z-index: 1;
   height: 100vh;
-  padding: 4.5vh 4.5vw 9vh;
+  padding: 5vh 5vw 9.5vh;
   display: flex; flex-direction: column; gap: 2.4vh;
 }
 
@@ -101,3 +101,27 @@ body {
 .evento .que { font-size: 1.5vw; font-weight: 600; line-height: 1.3; }
 .evento .hora { font-size: 1.25vw; color: rgba(235,240,248,0.72); margin-top: 0.3vh; }
 .sin-eventos { font-size: 1.45vw; color: rgba(235,240,248,0.72); margin-top: 1.6vh; }
+
+/* Escenas de fondo segun el clima */
+#bg { transition: background 2s ease; }
+#astro { position: fixed; z-index: 0; border-radius: 50%; transition: all 2s ease; }
+#montanas { position: fixed; left: 0; bottom: 0; width: 100%; height: 34vh; z-index: 0; }
+#particulas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+body[data-escena="despejado"] #bg { background: linear-gradient(180deg, #2e6fb7 0%, #5b9bd5 45%, #a8cdf0 80%, #dceefb 100%); }
+body[data-escena="despejado"] #astro { top: 7vh; right: 10vw; width: 9vh; height: 9vh; background: radial-gradient(circle at 40% 40%, #fff8dd, #ffd964); box-shadow: 0 0 12vh 4vh rgba(255,217,100,0.45); }
+body[data-escena="noche"] #bg { background: linear-gradient(180deg, #060d1f 0%, #0e2145 55%, #1d3a66 100%); }
+body[data-escena="noche"] #astro { top: 7vh; right: 12vw; width: 7vh; height: 7vh; background: radial-gradient(circle at 38% 38%, #fffdf4, #e3dcc4); box-shadow: 0 0 9vh 3vh rgba(255,250,220,0.3); }
+body[data-escena="amanecer"] #bg { background: linear-gradient(180deg, #2c3e70 0%, #7a5a8c 40%, #e88ca0 68%, #f7c873 100%); }
+body[data-escena="amanecer"] #astro { bottom: 16vh; right: 14vw; width: 11vh; height: 11vh; background: radial-gradient(circle at 40% 40%, #fff3d6, #ffb35c); box-shadow: 0 0 14vh 5vh rgba(255,179,92,0.5); }
+body[data-escena="atardecer"] #bg { background: linear-gradient(180deg, #232a5e 0%, #6a4a7d 42%, #d96f5a 72%, #f2a65a 100%); }
+body[data-escena="atardecer"] #astro { bottom: 15vh; left: 12vw; width: 11vh; height: 11vh; background: radial-gradient(circle at 40% 40%, #ffe8c8, #ff8c42); box-shadow: 0 0 14vh 5vh rgba(255,140,66,0.5); }
+body[data-escena="nublado"] #bg { background: linear-gradient(180deg, #5a6b7d 0%, #8296a9 55%, #b3c2d1 100%); }
+body[data-escena="nublado-noche"] #bg { background: linear-gradient(180deg, #141c2a 0%, #26344a 60%, #3a4c66 100%); }
+body[data-escena="lluvia"] #bg { background: linear-gradient(180deg, #33465e 0%, #4d6884 55%, #7d99b5 100%); }
+body[data-escena="tormenta"] #bg { background: linear-gradient(180deg, #1c2438 0%, #33405e 55%, #4d5f7d 100%); }
+body[data-escena="nieve"] #bg { background: linear-gradient(180deg, #7d97b5 0%, #a9bfd6 50%, #e6eef6 100%); }
+body[data-escena="niebla"] #bg { background: linear-gradient(180deg, #8b98a5 0%, #aeb9c2 55%, #d3dbe1 100%); }
+body[data-escena="despejado"] #montanas path, body[data-escena="nieve"] #montanas path { fill: rgba(30,55,90,0.28); }
+
+.nino .foto { width: 15vh; height: 15vh; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
