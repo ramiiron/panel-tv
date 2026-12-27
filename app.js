@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '5.0';
+const APP_VERSION = '5.1';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -92,15 +92,19 @@ function anilloSVG(pct, color) {
 }
 
 
-const ETAPAS = ['Huevo', 'Bebé', 'Joven', 'Adulta', 'Legendaria'];
+const MASCOTAS = {
+  isidora: [['🥚','Huevito de unicornio'],['🦄','Unicornio bebé'],['🦄','Unicornio joven'],['🦄','Unicornio'],['🦄✨','Unicornio con alas']],
+  gabriel: [['🥚','Huevito de dinosaurio'],['🦕','Dinosaurio bebé'],['🦖','Dinosaurio joven'],['🦖','Dinosaurio'],['🦖✨','Dinosaurio legendario']]
+};
 function listaTareasHTML(prog) {
   if (!prog.tareas || !prog.tareas.length) return '';
   return '<div class="lista-tareas">' + prog.tareas.slice(0, 5).map(t =>
     '<div class="tarea' + (t.hecha ? ' hecha' : '') + '">' + (t.hecha ? '✓ ' : '○ ') + t.titulo + '</div>'
   ).join('') + '</div>';
 }
-function metaHTML(prog) {
-  const etapa = ETAPAS[prog.etapa || 0];
+function metaHTML(prog, clave) {
+  const m = (MASCOTAS[clave] || MASCOTAS.isidora)[prog.etapa || 0];
+  const etapa = m[0] + ' ' + m[1];
   let h = '<div class="meta"><div class="meta-top"><span>Mascota: ' + etapa + '</span>';
   if (prog.recompensa) {
     const pct = Math.min(100, Math.round(prog.estrellasTotal / prog.recompensa.meta * 100));
@@ -131,7 +135,7 @@ function renderNinos() {
       (prog
         ? '<div class="estrellas-grandes">★ ' + prog.estrellasTotal + ' estrellas</div>' +
           '<div class="detalle">' + prog.hechas + ' de ' + prog.total + ' tareas hoy</div>' +
-          listaTareasHTML(prog) + metaHTML(prog)
+          listaTareasHTML(prog) + metaHTML(prog, clave)
         : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';
   }).join('');

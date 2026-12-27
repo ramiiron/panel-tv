@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBa4XTJo47f3ZutCwIabO89SNTopQqTljc",
   authDomain: "finanzas-bugueno.firebaseapp.com",
@@ -70,19 +70,36 @@ function etapaMascota(total) {
   if (total >= 10) return 1;
   return 0;
 }
-const ETAPA_TEXTO = ['Un huevito esperando estrellas', '¡Nació la mascota!', 'Creciendo fuerte', 'Casi adulta', '¡Mascota legendaria!'];
+const ETAPA_TEXTO = { isidora: ['Huevito de unicornio', '¡Nació el unicornio!', 'Unicornio joven', 'Unicornio', '¡Unicornio con alas!'], gabriel: ['Huevito de dinosaurio', '¡Nació el dinosaurio!', 'Dinosaurio joven', 'Dinosaurio', '¡Dinosaurio legendario!'] };
 
-function mascotaSVG(etapa) {
+function mascotaSVG(etapa, nino) {
   const escala = [0.55, 0.7, 0.85, 1, 1.12][etapa];
-  const cuerpo = etapa === 0
-    ? '<ellipse cx="50" cy="58" rx="26" ry="32" fill="#f6e3c2"/><path d="M28 52l8 6 7-8 7 8 7-8 8 6" stroke="#d9b98a" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : '<circle cx="50" cy="56" r="30" fill="#f2b25c"/>' +
-      '<circle cx="28" cy="34" r="10" fill="#f2b25c"/><circle cx="72" cy="34" r="10" fill="#f2b25c"/>' +
-      '<circle cx="28" cy="34" r="5" fill="#f6d9b8"/><circle cx="72" cy="34" r="5" fill="#f6d9b8"/>' +
-      '<ellipse cx="50" cy="66" rx="16" ry="13" fill="#fbe8cd"/>' +
-      '<circle cx="40" cy="52" r="3.4" fill="#2b2620"/><circle cx="60" cy="52" r="3.4" fill="#2b2620"/>' +
-      '<path d="M44 62q6 5 12 0" stroke="#2b2620" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-      (etapa >= 3 ? '<path d="M50 8l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L50 24.4l-6.5 3.5 1.3-7.2-5.3-5.1 7.3-1z" fill="#e0a458"/>' : '');
+  let cuerpo;
+  if (etapa === 0) {
+    const color = nino === 'gabriel' ? '#cfe8c9' : '#f6dcf0';
+    const linea = nino === 'gabriel' ? '#8fbf83' : '#e3a8d4';
+    cuerpo = '<ellipse cx="50" cy="58" rx="26" ry="32" fill="' + color + '"/><path d="M28 52l8 6 7-8 7 8 7-8 8 6" stroke="' + linea + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  } else if (nino === 'gabriel') {
+    cuerpo = '<ellipse cx="50" cy="62" rx="30" ry="24" fill="#7fc97f"/>' +
+      '<circle cx="74" cy="42" r="16" fill="#7fc97f"/>' +
+      '<ellipse cx="84" cy="48" rx="10" ry="7" fill="#a8ddb0"/>' +
+      '<path d="M24 58q-16 2-20 14 12 2 24-4z" fill="#7fc97f"/>' +
+      '<path d="M34 42l6-12 6 12M50 38l6-12 6 12" fill="#4e9e57"/>' +
+      '<ellipse cx="50" cy="70" rx="17" ry="13" fill="#e6f4d9"/>' +
+      '<circle cx="76" cy="40" r="3.2" fill="#23301f"/>' +
+      '<path d="M80 50q5 3 9 0" stroke="#23301f" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      (etapa >= 4 ? '<path d="M50 6l3 6.2 6.8.9-4.9 4.7 1.2 6.7L50 21.3l-6.1 3.2 1.2-6.7-4.9-4.7 6.8-.9z" fill="#f2c14e"/>' : '');
+  } else {
+    cuerpo = '<circle cx="50" cy="58" r="29" fill="#fdf6fb"/>' +
+      '<path d="M50 6l6 22H44z" fill="#f2c14e"/>' +
+      '<path d="M24 44q-10 18 2 34 2-18 8-26z" fill="#f4a9d8"/>' +
+      '<path d="M76 44q10 18-2 34-2-18-8-26z" fill="#a9c8f4"/>' +
+      '<ellipse cx="50" cy="70" rx="15" ry="11" fill="#fbe3f1"/>' +
+      '<circle cx="40" cy="56" r="3.4" fill="#3a2b3f"/><circle cx="60" cy="56" r="3.4" fill="#3a2b3f"/>' +
+      '<circle cx="33" cy="66" r="4.5" fill="#f7c3e0"/><circle cx="67" cy="66" r="4.5" fill="#f7c3e0"/>' +
+      '<path d="M45 68q5 4 10 0" stroke="#3a2b3f" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      (etapa >= 4 ? '<path d="M14 58q-12-14-4-26 10 8 12 20z" fill="#d9e8fd"/><path d="M86 58q12-14 4-26-10 8-12 20z" fill="#d9e8fd"/>' : '');
+  }
   return '<svg viewBox="0 0 100 100"><g transform="translate(50 52) scale(' + escala + ') translate(-50 -52)">' + cuerpo + '</g></svg>';
 }
 
@@ -115,8 +132,8 @@ function renderMascota() {
   const etapa = etapaMascota(total);
   const sig = [10, 35, 80, 150][etapa];
   document.getElementById('mascota-card').innerHTML =
-    '<div class="pet">' + mascotaSVG(etapa) + '</div>' +
-    '<div><div class="titulo">' + ETAPA_TEXTO[etapa] + '</div>' +
+    '<div class="pet">' + mascotaSVG(etapa, ninoSel) + '</div>' +
+    '<div><div class="titulo">' + ETAPA_TEXTO[ninoSel][etapa] + '</div>' +
     '<div class="estrellas">' + NINOS[ninoSel].nombre + ' lleva <b>★ ' + total + '</b> en total' +
     (sig ? '<br>Faltan ★ ' + (sig - total) + ' para que crezca' : '') + '</div></div>';
 }
