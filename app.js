@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '5.2';
+const APP_VERSION = '5.3';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -102,6 +102,31 @@ function listaTareasHTML(prog) {
     '<div class="tarea' + (t.hecha ? ' hecha' : '') + '">' + (t.hecha ? '✓ ' : '○ ') + t.titulo + '</div>'
   ).join('') + '</div>';
 }
+
+function huevoSVG(clave, estrellas) {
+  const esDino = clave === 'gabriel';
+  const base = esDino ? '#bfe6b8' : '#fbe3f1';
+  const mancha = esDino ? '#7fc97f' : '#f4a9d8';
+  const grieta = estrellas >= 7
+    ? '<path d="M30 46l7 6 6-8 7 8 6-7 7 6" stroke="#8a6d4f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M43 52l-3 8M57 52l3 8" stroke="#8a6d4f" stroke-width="2.2" stroke-linecap="round"/>'
+    : estrellas >= 4
+    ? '<path d="M34 48l6 5 6-7 6 7 6-5" stroke="#8a6d4f" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '';
+  const detalle = esDino
+    ? '<circle cx="38" cy="38" r="6" fill="' + mancha + '"/><circle cx="62" cy="30" r="4.5" fill="' + mancha + '"/><circle cx="64" cy="66" r="7" fill="' + mancha + '"/><circle cx="40" cy="74" r="4" fill="' + mancha + '"/>'
+    : '<path d="M50 4l5 16H45z" fill="#f2c14e"/>' +
+      '<path d="M36 34l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#f2c14e"/>' +
+      '<circle cx="63" cy="62" r="4" fill="' + mancha + '"/><circle cx="42" cy="76" r="3" fill="#a9c8f4"/>';
+  return '<svg class="huevo" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="30" ry="38" fill="' + base + '"/>' + detalle + grieta + '</svg>';
+}
+function mascotaHTML(prog, clave) {
+  const etapa = prog.etapa || 0;
+  const m = (MASCOTAS[clave] || MASCOTAS.isidora)[etapa];
+  if (etapa === 0) return '<span class="mascota-wrap">' + huevoSVG(clave, prog.estrellasTotal || 0) + '<span>' + m[1] + '</span></span>';
+  return '<span class="mascota-wrap"><span class="mascota-emoji">' + m[0] + '</span><span>' + m[1] + '</span></span>';
+}
+
 function metaDiariaHTML(prog) {
   if (!prog.metaDiaria) return '';
   const hoy = prog.estrellasHoy || 0, meta = prog.metaDiaria.estrellas;
@@ -110,7 +135,7 @@ function metaDiariaHTML(prog) {
 }
 function metaHTML(prog, clave) {
   const m = (MASCOTAS[clave] || MASCOTAS.isidora)[prog.etapa || 0];
-  const etapa = m[0] + ' ' + m[1];
+  const etapa = mascotaHTML(prog, clave);
   let h = '<div class="meta"><div class="meta-top"><span>Mascota: ' + etapa + '</span>';
   if (prog.recompensa) {
     const pct = Math.min(100, Math.round(prog.estrellasTotal / prog.recompensa.meta * 100));

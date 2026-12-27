@@ -168,3 +168,15 @@ body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sa
 
 .meta-diaria { font-size: 1.15vw; font-weight: 600; margin-top: 1vh; opacity: .95; }
 .meta-diaria.cumplida { color: #ffd98a; }
+
+.mascota-wrap { display: inline-flex; align-items: center; gap: 0.5vw; }
+.mascota-emoji { font-size: 1.6vw; }
+.huevo { width: 2.6vw; height: 2.6vw; transform-origin: 50% 85%; animation: huevo-mueve 2.2s ease-in-out infinite; }
+@keyframes huevo-mueve {
+  0%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(-7deg); }
+  16% { transform: rotate(6deg); }
+  24% { transform: rotate(-5deg); }
+  32% { transform: rotate(4deg); }
+  42% { transform: rotate(0deg); }
+}
