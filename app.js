@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.8';
+const APP_VERSION = '4.9';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -126,10 +126,8 @@ function renderNinos() {
       '<div class="nombre">' + p.nombre + '</div>' +
       '<div class="detalle">' + (p.detalle || '') + '</div>' +
       (prog
-        ? '<div class="anillo">' + anilloSVG(prog.pct, color) +
-            '<div class="centro"><div class="pct">' + prog.pct + '%</div>' +
-            '<div class="lbl">' + prog.hechas + ' de ' + prog.total + ' tareas</div></div></div>' +
-          '<div class="estrellas">★ ' + prog.estrellasTotal + ' estrellas en total</div>' +
+        ? '<div class="estrellas-grandes">★ ' + prog.estrellasTotal + ' estrellas</div>' +
+          '<div class="detalle">' + prog.hechas + ' de ' + prog.total + ' tareas hoy</div>' +
           listaTareasHTML(prog) + metaHTML(prog)
         : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';

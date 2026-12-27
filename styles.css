@@ -159,3 +159,9 @@ body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sa
 .meta-barra div { height: 100%; background: #ffd98a; border-radius: 99px; }
 .meta-sub { font-size: 0.95vw; opacity: .75; margin-top: 0.6vh; text-align: left; }
 .nino { display: flex; flex-direction: column; align-items: center; }
+
+.estrellas-grandes { font-size: 1.9vw; font-weight: 700; color: #ffd98a; margin-top: 1.6vh; }
+#derecha { display: flex; flex-direction: column; gap: 1.8vh; min-height: 0; }
+#eventos-card { flex: 1; min-height: 0; overflow: hidden; }
+.evento { padding: 0.9vh 0; }
+.lista-tareas .tarea { line-height: 1.8; }
