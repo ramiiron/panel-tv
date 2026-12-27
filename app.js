@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '5.1';
+const APP_VERSION = '5.2';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -102,6 +102,12 @@ function listaTareasHTML(prog) {
     '<div class="tarea' + (t.hecha ? ' hecha' : '') + '">' + (t.hecha ? '✓ ' : '○ ') + t.titulo + '</div>'
   ).join('') + '</div>';
 }
+function metaDiariaHTML(prog) {
+  if (!prog.metaDiaria) return '';
+  const hoy = prog.estrellasHoy || 0, meta = prog.metaDiaria.estrellas;
+  if (hoy >= meta) return '<div class="meta-diaria cumplida">★ Meta de hoy cumplida' + (prog.metaDiaria.premio ? ': ' + prog.metaDiaria.premio : '') + '</div>';
+  return '<div class="meta-diaria">Hoy ★ ' + hoy + ' de ' + meta + (prog.metaDiaria.premio ? ' para ' + prog.metaDiaria.premio : '') + '</div>';
+}
 function metaHTML(prog, clave) {
   const m = (MASCOTAS[clave] || MASCOTAS.isidora)[prog.etapa || 0];
   const etapa = m[0] + ' ' + m[1];
@@ -135,6 +141,7 @@ function renderNinos() {
       (prog
         ? '<div class="estrellas-grandes">★ ' + prog.estrellasTotal + ' estrellas</div>' +
           '<div class="detalle">' + prog.hechas + ' de ' + prog.total + ' tareas hoy</div>' +
+          metaDiariaHTML(prog) +
           listaTareasHTML(prog) + metaHTML(prog, clave)
         : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';

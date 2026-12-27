@@ -165,3 +165,6 @@ body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sa
 #eventos-card { flex: 1; min-height: 0; overflow: hidden; }
 .evento { padding: 0.9vh 0; }
 .lista-tareas .tarea { line-height: 1.8; }
+
+.meta-diaria { font-size: 1.15vw; font-weight: 600; margin-top: 1vh; opacity: .95; }
+.meta-diaria.cumplida { color: #ffd98a; }

@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBa4XTJo47f3ZutCwIabO89SNTopQqTljc",
   authDomain: "finanzas-bugueno.firebaseapp.com",
@@ -185,6 +185,9 @@ function renderGestionTareas() {
 }
 
 function renderPanel() {
+  const md = config.metaDiaria || {};
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el && v) el.value = v; };
+  setVal('md-premio', md.premio); setVal('md-isidora', md.isidora); setVal('md-gabriel', md.gabriel);
   const nota = document.getElementById('nota-input');
   if (document.activeElement !== nota) nota.value = config.nota || '';
   const ev = document.getElementById('lista-eventos');
@@ -264,7 +267,8 @@ async function publicarSnapshot() {
         estrellasHoy: estrellasHoy(k), estrellasTotal: estrellasTotales(k),
         etapa: etapaMascota(estrellasTotales(k)),
         tareas: tareasDe(k).map(t => ({ titulo: t.titulo, hecha: hechaHoy(t.id, k) })),
-        recompensa: rec ? { titulo: rec.titulo, meta: rec.meta } : null
+        recompensa: rec ? { titulo: rec.titulo, meta: rec.meta } : null,
+        metaDiaria: (config.metaDiaria && config.metaDiaria[k]) ? { premio: config.metaDiaria.premio || '', estrellas: config.metaDiaria[k] } : null
       };
     });
     await db.collection('panel_publico').doc('estado').set(snap);
@@ -421,6 +425,15 @@ function init() {
     toast('Evento agregado');
   });
 
+  document.getElementById('md-btn').addEventListener('click', async () => {
+    await guardarConfig({ metaDiaria: {
+      premio: document.getElementById('md-premio').value.trim(),
+      isidora: Number(document.getElementById('md-isidora').value) || 6,
+      gabriel: Number(document.getElementById('md-gabriel').value) || 6
+    }});
+    toast('Meta diaria guardada');
+    publicarSnapshot();
+  });
   document.getElementById('rc-btn').addEventListener('click', async () => {
     const titulo = document.getElementById('rc-titulo').value.trim();
     const meta = Number(document.getElementById('rc-meta').value);

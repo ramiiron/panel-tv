@@ -91,7 +91,17 @@
         <button id="ev-btn" class="btn-main">Agregar evento</button>
       </div>
       <div class="card">
-        <h2>Recompensas</h2>
+        <h2>Meta diaria</h2>
+        <p class="sub">Estrellas de hoy para ganar el premio del día. Se reinicia cada mañana.</p>
+        <label>Premio del día<input id="md-premio" type="text" placeholder="Ej: Elegir el cuento de la noche"></label>
+        <div class="fila2">
+          <label>Isidora, estrellas<input id="md-isidora" type="number" min="1" value="6"></label>
+          <label>Gabriel, estrellas<input id="md-gabriel" type="number" min="1" value="6"></label>
+        </div>
+        <button id="md-btn" class="btn-main">Guardar meta diaria</button>
+      </div>
+      <div class="card">
+        <h2>Recompensa por acumulación</h2>
         <div id="lista-recompensas"></div>
         <label>Recompensa<input id="rc-titulo" type="text" placeholder="Ej: Elegir la película del viernes"></label>
         <div class="fila2">
@@ -132,6 +142,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
