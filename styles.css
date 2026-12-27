@@ -180,3 +180,12 @@ body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sa
   32% { transform: rotate(4deg); }
   42% { transform: rotate(0deg); }
 }
+
+.tareas-huevo { display: flex; width: 88%; align-items: center; gap: 1vw; margin-top: 1.6vh; }
+.tareas-huevo .lista-tareas { flex: 1; width: auto; margin-top: 0; }
+.lista-tareas .tarea { font-size: 1.05vw; line-height: 1.65; }
+.huevo-col { flex: 0 0 34%; text-align: center; }
+.huevo-col .huevo { width: 7.5vw; height: 7.5vw; }
+.mascota-grande { font-size: 6vw; line-height: 1.1; animation: huevo-mueve 2.2s ease-in-out infinite; }
+.huevo-nombre { font-size: 1.1vw; font-weight: 700; margin-top: 0.4vh; }
+.huevo-sub { font-size: 0.95vw; opacity: .8; }

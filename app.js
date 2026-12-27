@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '5.3';
+const APP_VERSION = '5.4';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -98,7 +98,7 @@ const MASCOTAS = {
 };
 function listaTareasHTML(prog) {
   if (!prog.tareas || !prog.tareas.length) return '';
-  return '<div class="lista-tareas">' + prog.tareas.slice(0, 5).map(t =>
+  return '<div class="lista-tareas">' + prog.tareas.slice(0, 9).map(t =>
     '<div class="tarea' + (t.hecha ? ' hecha' : '') + '">' + (t.hecha ? '✓ ' : '○ ') + t.titulo + '</div>'
   ).join('') + '</div>';
 }
@@ -127,6 +127,16 @@ function mascotaHTML(prog, clave) {
   return '<span class="mascota-wrap"><span class="mascota-emoji">' + m[0] + '</span><span>' + m[1] + '</span></span>';
 }
 
+
+function huevoGrandeHTML(prog, clave) {
+  const etapa = prog.etapa || 0;
+  const m = (MASCOTAS[clave] || MASCOTAS.isidora)[etapa];
+  const faltan = [10, 35, 80, 150][etapa];
+  const sub = faltan ? 'Faltan ★ ' + Math.max(0, faltan - (prog.estrellasTotal || 0)) + ' para crecer' : '¡Legendaria!';
+  const figura = etapa === 0 ? huevoSVG(clave, prog.estrellasTotal || 0) : '<div class="mascota-grande">' + m[0] + '</div>';
+  return '<div class="huevo-col">' + figura + '<div class="huevo-nombre">' + m[1] + '</div><div class="huevo-sub">' + sub + '</div></div>';
+}
+
 function metaDiariaHTML(prog) {
   if (!prog.metaDiaria) return '';
   const hoy = prog.estrellasHoy || 0, meta = prog.metaDiaria.estrellas;
@@ -135,7 +145,7 @@ function metaDiariaHTML(prog) {
 }
 function metaHTML(prog, clave) {
   const m = (MASCOTAS[clave] || MASCOTAS.isidora)[prog.etapa || 0];
-  const etapa = mascotaHTML(prog, clave);
+  const etapa = '';
   let h = '<div class="meta"><div class="meta-top"><span>Mascota: ' + etapa + '</span>';
   if (prog.recompensa) {
     const pct = Math.min(100, Math.round(prog.estrellasTotal / prog.recompensa.meta * 100));
@@ -167,7 +177,7 @@ function renderNinos() {
         ? '<div class="estrellas-grandes">★ ' + prog.estrellasTotal + ' estrellas</div>' +
           '<div class="detalle">' + prog.hechas + ' de ' + prog.total + ' tareas hoy</div>' +
           metaDiariaHTML(prog) +
-          listaTareasHTML(prog) + metaHTML(prog, clave)
+          '<div class="tareas-huevo">' + listaTareasHTML(prog) + huevoGrandeHTML(prog, clave) + '</div>' + metaHTML(prog, clave)
         : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';
   }).join('');
