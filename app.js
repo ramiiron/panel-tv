@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.9';
+const APP_VERSION = '5.0';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -74,9 +74,12 @@ function tickClock() {
 function renderMenu() {
   const m = menuForDate(panelData, new Date());
   const t = document.getElementById('menu-today');
-  if (t) t.textContent = (snapshot && snapshot.menuHoy) || m.today;
+  const isoHoy = new Date().toLocaleDateString('en-CA');
+  const isoManana = new Date(Date.now() + 86400000).toLocaleDateString('en-CA');
+  const sem = snapshot && snapshot.menuSemana;
+  if (t) t.textContent = (sem && sem[isoHoy]) || (snapshot && snapshot.menuHoy) || m.today;
   const tm = document.getElementById('menu-tomorrow');
-  if (tm) tm.textContent = 'Mañana: ' + ((snapshot && snapshot.menuManana) || m.tomorrow);
+  if (tm) tm.textContent = 'Mañana: ' + ((sem && sem[isoManana]) || (snapshot && snapshot.menuManana) || m.tomorrow);
 }
 
 function anilloSVG(pct, color) {

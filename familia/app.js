@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBa4XTJo47f3ZutCwIabO89SNTopQqTljc",
   authDomain: "finanzas-bugueno.firebaseapp.com",
@@ -34,7 +34,7 @@ const SEED_TAREAS = [
 let db = null, authUser = null, cloudStarted = false;
 let tareas = [], hechas = [], config = { nota: '', eventos: [], recompensas: [] };
 let ninoSel = 'isidora';
-let menuHoy = '', menuManana = '';
+let menuHoy = '', menuManana = '', menuSemana = {};
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -236,7 +236,7 @@ async function publicarSnapshot() {
       fecha: hoyISO(),
       nota: config.nota || '',
       eventos: (config.eventos || []).filter(e => e.fecha >= hoyISO()).sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 3),
-      menuHoy: menuHoy, menuManana: menuManana,
+      menuHoy: menuHoy, menuManana: menuManana, menuSemana: menuSemana,
       ninos: {}
     };
     Object.keys(NINOS).forEach(k => {
@@ -274,6 +274,11 @@ async function cargarMenu() {
       const dia = (doc.data().days || {})[iso];
       return dia && dia.rid ? (recetas[dia.rid] || '') : '';
     };
+    menuSemana = {};
+    for (let i = 0; i < 7; i++) {
+      const iso = hoyISO(new Date(Date.now() + i * 86400000));
+      menuSemana[iso] = await buscar(iso);
+    }
     menuHoy = await buscar(hoy);
     menuManana = await buscar(manana);
   } catch (e) { menuHoy = ''; menuManana = ''; }
