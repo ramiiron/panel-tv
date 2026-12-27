@@ -149,3 +149,13 @@ body[data-escena="niebla"], body[data-escena="amanecer"] {
 body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; }
 #chip-greeting { font-weight: 700; letter-spacing: -0.02em; }
 .card-label { letter-spacing: 0.12em; }
+
+.lista-tareas { width: 82%; margin-top: 2.2vh; text-align: left; }
+.lista-tareas .tarea { font-size: 1.12vw; line-height: 1.95; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista-tareas .tarea.hecha { opacity: .45; text-decoration: line-through; }
+.meta { width: 82%; margin-top: auto; padding-bottom: 1vh; }
+.meta-top { display: flex; justify-content: space-between; font-size: 1.05vw; font-weight: 600; }
+.meta-barra { height: 0.9vh; background: rgba(255,255,255,.22); border-radius: 99px; margin-top: 0.8vh; overflow: hidden; }
+.meta-barra div { height: 100%; background: #ffd98a; border-radius: 99px; }
+.meta-sub { font-size: 0.95vw; opacity: .75; margin-top: 0.6vh; text-align: left; }
+.nino { display: flex; flex-direction: column; align-items: center; }

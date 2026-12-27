@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBa4XTJo47f3ZutCwIabO89SNTopQqTljc",
   authDomain: "finanzas-bugueno.firebaseapp.com",
@@ -241,9 +241,13 @@ async function publicarSnapshot() {
     };
     Object.keys(NINOS).forEach(k => {
       const p = progresoHoy(k);
+      const rec = (config.recompensas || []).find(r => r.nino === k);
       snap.ninos[k] = {
         hechas: p.hechas, total: p.total, pct: p.pct,
-        estrellasHoy: estrellasHoy(k), estrellasTotal: estrellasTotales(k)
+        estrellasHoy: estrellasHoy(k), estrellasTotal: estrellasTotales(k),
+        etapa: etapaMascota(estrellasTotales(k)),
+        tareas: tareasDe(k).map(t => ({ titulo: t.titulo, hecha: hechaHoy(t.id, k) })),
+        recompensa: rec ? { titulo: rec.titulo, meta: rec.meta } : null
       };
     });
     await db.collection('panel_publico').doc('estado').set(snap);

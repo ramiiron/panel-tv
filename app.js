@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.7';
+const APP_VERSION = '4.8';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -88,6 +88,28 @@ function anilloSVG(pct, color) {
   '</svg>';
 }
 
+
+const ETAPAS = ['Huevo', 'Bebé', 'Joven', 'Adulta', 'Legendaria'];
+function listaTareasHTML(prog) {
+  if (!prog.tareas || !prog.tareas.length) return '';
+  return '<div class="lista-tareas">' + prog.tareas.slice(0, 5).map(t =>
+    '<div class="tarea' + (t.hecha ? ' hecha' : '') + '">' + (t.hecha ? '✓ ' : '○ ') + t.titulo + '</div>'
+  ).join('') + '</div>';
+}
+function metaHTML(prog) {
+  const etapa = ETAPAS[prog.etapa || 0];
+  let h = '<div class="meta"><div class="meta-top"><span>Mascota: ' + etapa + '</span>';
+  if (prog.recompensa) {
+    const pct = Math.min(100, Math.round(prog.estrellasTotal / prog.recompensa.meta * 100));
+    h += '<span>Meta: ' + prog.recompensa.titulo + '</span></div>' +
+      '<div class="meta-barra"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="meta-sub">' + prog.estrellasTotal + ' de ' + prog.recompensa.meta + ' estrellas</div></div>';
+  } else {
+    h += '</div></div>';
+  }
+  return h;
+}
+
 function renderNinos() {
   const cont = document.getElementById('ninos');
   if (!cont) return;
@@ -107,7 +129,8 @@ function renderNinos() {
         ? '<div class="anillo">' + anilloSVG(prog.pct, color) +
             '<div class="centro"><div class="pct">' + prog.pct + '%</div>' +
             '<div class="lbl">' + prog.hechas + ' de ' + prog.total + ' tareas</div></div></div>' +
-          '<div class="estrellas">★ ' + prog.estrellasTotal + ' estrellas en total</div>'
+          '<div class="estrellas">★ ' + prog.estrellasTotal + ' estrellas en total</div>' +
+          listaTareasHTML(prog) + metaHTML(prog)
         : '<div class="sin-datos">Abre la app Familia en el celu para empezar a ganar estrellas</div>') +
     '</div>';
   }).join('');
@@ -127,7 +150,7 @@ function renderEventos() {
       return new Date(e.fecha + 'T23:59:59') >= new Date();
     })
     .sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')))
-    .slice(0, 3);
+    .slice(0, 4);
   if (!eventos.length) {
     cont.innerHTML = '<div class="sin-eventos">Sin eventos próximos</div>';
     return;
