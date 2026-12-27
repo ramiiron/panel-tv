@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.6';
+const APP_VERSION = '4.7';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -244,28 +244,54 @@ function aplicarEscena(code, isDay, sunrise, sunset) {
   dibujarParticulas(tipo);
 }
 
+function pintarClima(temp, code) {
+  const info = weatherInfo(code);
+  const icon = document.getElementById('weather-icon');
+  if (icon) icon.innerHTML = ICONS[info[0]];
+  const t = document.getElementById('weather-temp');
+  if (t) t.textContent = Math.round(temp) + '°C';
+  const desc = document.getElementById('weather-desc');
+  if (desc) desc.textContent = info[1];
+}
+
 async function loadWeather() {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&current=temperature_2m,weather_code' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+      '&current=temperature_2m,weather_code,is_day' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset' +
       '&temperature_unit=celsius&timezone=America%2FDenver&forecast_days=5';
     const res = await fetch(url);
     if (!res.ok) throw new Error('weather ' + res.status);
     const data = await res.json();
-    const info = weatherInfo(data.current.weather_code);
-    const temp = Math.round(data.current.temperature_2m);
-    const icon = document.getElementById('weather-icon');
-    if (icon) icon.innerHTML = ICONS[info[0]];
-    const t = document.getElementById('weather-temp');
-    if (t) t.textContent = temp + '°C';
-    const desc = document.getElementById('weather-desc');
-    if (desc) desc.textContent = info[1];
+    if (data.error) throw new Error(data.reason || 'weather error');
+    pintarClima(data.current.temperature_2m, data.current.weather_code);
     renderForecast(data.daily);
     aplicarEscena(data.current.weather_code, data.current.is_day, data.daily.sunrise && data.daily.sunrise[0], data.daily.sunset && data.daily.sunset[0]);
+    try { localStorage.setItem('clima-cache', JSON.stringify({ temp: data.current.temperature_2m, code: data.current.weather_code })); } catch (e) {}
   } catch (e) {
-    const desc = document.getElementById('weather-desc');
-    if (desc) desc.textContent = 'Clima no disponible';
+    // Respaldo: met.no (Open-Meteo a veces agota su limite diario)
+    try {
+      const r2 = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + LAT + '&lon=' + LON);
+      if (!r2.ok) throw new Error('metno ' + r2.status);
+      const d2 = await r2.json();
+      const ahora = d2.properties.timeseries[0].data;
+      const temp = ahora.instant.details.air_temperature;
+      const sym = (ahora.next_1_hours && ahora.next_1_hours.summary.symbol_code) || '';
+      const code = sym.indexOf('snow') >= 0 ? 71 : sym.indexOf('rain') >= 0 ? 61 :
+        sym.indexOf('thunder') >= 0 ? 95 : sym.indexOf('fog') >= 0 ? 45 :
+        sym.indexOf('cloudy') >= 0 ? 3 : sym.indexOf('partly') >= 0 ? 2 : 0;
+      pintarClima(temp, code);
+      aplicarEscena(code, 0, null, null);
+      try { localStorage.setItem('clima-cache', JSON.stringify({ temp, code })); } catch (e2) {}
+    } catch (e3) {
+      let cache = null;
+      try { cache = JSON.parse(localStorage.getItem('clima-cache') || 'null'); } catch (e4) {}
+      if (cache) { pintarClima(cache.temp, cache.code); aplicarEscena(cache.code, 0, null, null); }
+      else {
+        const desc = document.getElementById('weather-desc');
+        if (desc) desc.textContent = 'Clima no disponible';
+      }
+    }
   }
 }
 
@@ -329,7 +355,7 @@ function init() {
   loadSnapshot();
   setInterval(loadSnapshot, 60 * 1000);
   setInterval(loadPanel, 15 * 60 * 1000);
-  setInterval(loadWeather, 15 * 60 * 1000);
+  setInterval(loadWeather, 30 * 60 * 1000);
   setInterval(() => { if (ultimoClima) aplicarEscena(ultimoClima.code, 0, ultimoClima.sunrise, ultimoClima.sunset); }, 60 * 1000);
   setInterval(checkVersion, 5 * 60 * 1000);
   requestWakeLock();
