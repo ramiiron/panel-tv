@@ -49,19 +49,19 @@ body {
 
 /* Encabezado */
 #top { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
-#chip-greeting { font-size: 2vw; font-weight: 600; letter-spacing: -0.01em; }
-#date { font-size: 1.45vw; color: rgba(235, 240, 248, 0.72); margin-top: 0.5vh; text-transform: capitalize; }
-#clock { font-size: 4.6vw; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+#chip-greeting { font-size: 1.64vw; font-weight: 600; letter-spacing: -0.01em; }
+#date { font-size: 1.19vw; color: rgba(235, 240, 248, 0.72); margin-top: 0.5vh; text-transform: capitalize; }
+#clock { font-size: 3.77vw; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 
 #weather { display: flex; align-items: center; gap: 1.1vw; padding: 1.6vh 1.6vw; border-radius: 28px; }
 #weather-icon svg { width: 3.2vw; height: 3.2vw; display: block; }
-#weather-temp { font-size: 2.5vw; font-weight: 700; line-height: 1; }
-#weather-desc { font-size: 1.2vw; color: rgba(235, 240, 248, 0.75); margin-top: 0.4vh; white-space: nowrap; }
+#weather-temp { font-size: 2.05vw; font-weight: 700; line-height: 1; }
+#weather-desc { font-size: 0.98vw; color: rgba(235, 240, 248, 0.75); margin-top: 0.4vh; white-space: nowrap; }
 #forecast { display: flex; gap: 1vw; padding-left: 1.1vw; border-left: 1px solid rgba(255,255,255,0.2); }
 .mini-dia { text-align: center; }
-.mini-dia .d { font-size: 1.05vw; font-weight: 600; color: rgba(235,240,248,0.75); text-transform: capitalize; }
+.mini-dia .d { font-size: 0.86vw; font-weight: 600; color: rgba(235,240,248,0.75); text-transform: capitalize; }
 .mini-dia svg { width: 1.9vw; height: 1.9vw; display: block; margin: 0.4vh auto; }
-.mini-dia .t { font-size: 1.15vw; font-weight: 600; }
+.mini-dia .t { font-size: 0.94vw; font-weight: 600; }
 .mini-dia .t span { color: rgba(235,240,248,0.6); font-weight: 500; }
 
 /* Grilla principal */
@@ -76,42 +76,42 @@ body {
 .nino .avatar {
   width: 8.5vw; height: 8.5vw; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 3.6vw; font-weight: 700; color: #fff;
+  font-size: 2.95vw; font-weight: 700; color: #fff;
   border: 2px solid rgba(255,255,255,0.5);
   box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), 0 16px 34px rgba(0,0,0,0.35);
 }
-.nino .nombre { font-size: 2.6vw; font-weight: 700; letter-spacing: -0.01em; }
-.nino .detalle { font-size: 1.4vw; color: rgba(235,240,248,0.72); margin-top: -0.8vh; }
+.nino .nombre { font-size: 2.13vw; font-weight: 700; letter-spacing: -0.01em; }
+.nino .detalle { font-size: 1.15vw; color: rgba(235,240,248,0.72); margin-top: -0.8vh; }
 .nino .anillo { position: relative; width: 11vw; height: 11vw; }
 .nino .anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .nino .anillo .centro {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
 }
-.nino .anillo .pct { font-size: 2.7vw; font-weight: 700; line-height: 1; }
-.nino .anillo .lbl { font-size: 1.1vw; color: rgba(235,240,248,0.72); margin-top: 0.5vh; }
-.nino .estrellas { font-size: 1.55vw; font-weight: 600; color: #f0d9ae; }
-.nino .sin-datos { font-size: 1.4vw; color: rgba(235,240,248,0.72); line-height: 1.6; padding: 0 1vw; }
+.nino .anillo .pct { font-size: 2.21vw; font-weight: 700; line-height: 1; }
+.nino .anillo .lbl { font-size: 0.9vw; color: rgba(235,240,248,0.72); margin-top: 0.5vh; }
+.nino .estrellas { font-size: 1.27vw; font-weight: 600; color: #f0d9ae; }
+.nino .sin-datos { font-size: 1.15vw; color: rgba(235,240,248,0.72); line-height: 1.6; padding: 0 1vw; }
 
 /* Derecha */
 #derecha { display: flex; flex-direction: column; gap: 2vh; min-height: 0; }
 .card { padding: 2.2vh 1.8vw; }
-.card-label { font-size: 1.15vw; letter-spacing: 0.16em; font-weight: 700; color: rgba(235,240,248,0.75); }
+.card-label { font-size: 0.94vw; letter-spacing: 0.16em; font-weight: 700; color: rgba(235,240,248,0.75); }
 .accent-amber { color: #f0b95a; }
 .accent-teal { color: #7fd1c0; }
 .accent-rose { color: #f2a0b5; }
-.card-big { font-size: 2.15vw; font-weight: 600; line-height: 1.3; margin-top: 1.2vh; letter-spacing: -0.01em; }
-.card-sub { font-size: 1.45vw; color: rgba(235,240,248,0.75); margin-top: 1vh; }
+.card-big { font-size: 1.76vw; font-weight: 600; line-height: 1.3; margin-top: 1.2vh; letter-spacing: -0.01em; }
+.card-sub { font-size: 1.19vw; color: rgba(235,240,248,0.75); margin-top: 1vh; }
 
 #eventos-card { flex: 1; min-height: 0; overflow: hidden; }
 .evento { display: flex; gap: 1.2vw; padding: 0.9vh 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
 .evento:last-child { border-bottom: none; }
 .evento .cuando { min-width: 4.6vw; text-align: center; }
-.evento .cuando .d { font-size: 2vw; font-weight: 700; line-height: 1.05; }
-.evento .cuando .m { font-size: 1.05vw; color: rgba(235,240,248,0.65); text-transform: uppercase; letter-spacing: 0.08em; }
-.evento .que { font-size: 1.35vw; font-weight: 600; line-height: 1.3; }
-.evento .hora { font-size: 1.25vw; color: rgba(235,240,248,0.72); margin-top: 0.3vh; }
-.sin-eventos { font-size: 1.45vw; color: rgba(235,240,248,0.72); margin-top: 1.6vh; }
+.evento .cuando .d { font-size: 1.64vw; font-weight: 700; line-height: 1.05; }
+.evento .cuando .m { font-size: 0.86vw; color: rgba(235,240,248,0.65); text-transform: uppercase; letter-spacing: 0.08em; }
+.evento .que { font-size: 1.11vw; font-weight: 600; line-height: 1.3; }
+.evento .hora { font-size: 1.02vw; color: rgba(235,240,248,0.72); margin-top: 0.3vh; }
+.sin-eventos { font-size: 1.19vw; color: rgba(235,240,248,0.72); margin-top: 1.6vh; }
 
 /* Escenas de fondo segun el clima */
 #bg { transition: background 2s ease; }
@@ -145,3 +145,7 @@ body[data-escena="niebla"], body[data-escena="amanecer"] {
 #date, #weather-desc, .mini-dia .d, .mini-dia .t span, .nino .detalle,
 .nino .anillo .lbl, .nino .sin-datos, .card-sub, .evento .cuando .m, .evento .hora,
 .sin-eventos { color: var(--suave); }
+
+body { font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; }
+#chip-greeting { font-weight: 700; letter-spacing: -0.02em; }
+.card-label { letter-spacing: 0.12em; }

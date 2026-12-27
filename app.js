@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.5';
+const APP_VERSION = '4.6';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -62,7 +62,7 @@ function tickClock() {
   const clock = document.getElementById('clock');
   if (clock) clock.textContent = hh + ':' + mm;
   const greet = document.getElementById('chip-greeting');
-  if (greet) greet.textContent = greetingForHour(hh);
+  if (greet) greet.textContent = 'Familia Bugueño';
   const fecha = now.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
   const d = document.getElementById('date');
   if (d) d.textContent = fecha;
