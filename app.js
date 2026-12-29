@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '5.4';
+const APP_VERSION = '5.5';
 const LAT = 40.5622, LON = -111.9297; // South Jordan, Utah
 const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
 const DAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -151,7 +151,7 @@ function metaHTML(prog, clave) {
     const pct = Math.min(100, Math.round(prog.estrellasTotal / prog.recompensa.meta * 100));
     h += '<span>Meta: ' + prog.recompensa.titulo + '</span></div>' +
       '<div class="meta-barra"><div style="width:' + pct + '%"></div></div>' +
-      '<div class="meta-sub">' + prog.estrellasTotal + ' de ' + prog.recompensa.meta + ' estrellas</div></div>';
+      '<div class="meta-sub">' + (prog.estrellasTotal >= prog.recompensa.meta ? '★ ¡Meta cumplida! Ya pueden canjearla' : prog.estrellasTotal + ' de ' + prog.recompensa.meta + ' estrellas') + '</div></div>';
   } else {
     h += '</div></div>';
   }
