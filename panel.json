@@ -33,11 +33,6 @@
   ],
   "eventos": [
     {
-      "fecha": "2026-12-31",
-      "titulo": "Fiesta de Fin de Año",
-      "hora": ""
-    },
-    {
       "fecha": "2027-01-01",
       "titulo": "Año Nuevo",
       "hora": ""
@@ -61,6 +56,11 @@
       "fecha": "2027-01-07",
       "titulo": "Lucia Pinol Ortega - Cumpleaños",
       "hora": ""
+    },
+    {
+      "fecha": "2027-01-09",
+      "titulo": "Cumpleaños Ale",
+      "hora": "15:30"
     }
   ],
   "fotos": {
