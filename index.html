@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="panel-2027.css?v=1">
 </head>
 <body>
 <div id="bg"></div>
@@ -37,12 +38,12 @@
   <section id="grid">
     <div id="ninos"></div>
     <div id="derecha">
-      <div class="glass card">
+      <div class="glass card" id="almuerzo-card">
         <div class="card-label accent-amber">ALMUERZO DE HOY</div>
         <div id="menu-today" class="card-big">Cargando menú</div>
         <div id="menu-tomorrow" class="card-sub"></div>
       </div>
-      <div class="glass card">
+      <div class="glass card" id="nota-card">
         <div class="card-label accent-teal">NOTA DEL DÍA</div>
         <div id="note-text" class="card-big">Cargando nota</div>
       </div>
@@ -53,6 +54,22 @@
     </div>
   </section>
 </main>
-<script src="app.js?v=19"></script>
+<div id="bandera-ano">🚩</div>
+<div class="glass" id="capsula-ano">
+  <div>
+    <div class="titulo" id="capsula-titulo">Subimos la montaña del año</div>
+    <div class="detalle" id="capsula-detalle">Día 1 de 365</div>
+  </div>
+  <div id="ascenso">
+    <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+      <path class="ruta" d="M8,52 C110,50 190,38 268,24 L392,8"/>
+      <path class="ruta-hecha" id="ruta-hecha" d="M8,52 C110,50 190,38 268,24 L392,8"/>
+      <path class="cima" d="M392,2 l14,5 l-14,5 z"/>
+    </svg>
+    <div id="marcador-ano"></div>
+  </div>
+</div>
+<script src="app.js?v=20"></script>
+<script src="panel-2027.js?v=1"></script>
 </body>
 </html>
