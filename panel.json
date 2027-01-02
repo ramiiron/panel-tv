@@ -33,11 +33,6 @@
   ],
   "eventos": [
     {
-      "fecha": "2027-01-01",
-      "titulo": "Año Nuevo",
-      "hora": ""
-    },
-    {
       "fecha": "2027-01-03",
       "titulo": "Shared Lopez Serrano - Cumpleaños",
       "hora": ""
@@ -61,6 +56,11 @@
       "fecha": "2027-01-09",
       "titulo": "Cumpleaños Ale",
       "hora": "15:30"
+    },
+    {
+      "fecha": "2027-01-10",
+      "titulo": "Kij Bennett - Cumpleaños",
+      "hora": ""
     }
   ],
   "fotos": {
